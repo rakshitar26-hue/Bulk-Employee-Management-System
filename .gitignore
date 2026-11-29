@@ -1,0 +1,17 @@
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Spring Boot
+bulk-employee-management/target/
+
+# Environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Java compiled files
+*.class
+
+# IDE
+.vscode/

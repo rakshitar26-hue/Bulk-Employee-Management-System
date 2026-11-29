@@ -1,0 +1,587 @@
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f5fc;
+  color: #172554;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f5fc;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: linear-gradient(180deg, #172044, #22245b, #35247e);
+  color: white;
+  padding: 32px 18px;
+  box-shadow: 4px 0 20px rgba(25, 25, 80, 0.12);
+}
+
+.sidebar h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+  padding: 0 10px;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  font-weight: 750;
+  text-align: center;
+}
+
+.sidebar p {
+  color: #c2c8e8;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.sidebar nav {
+  margin-top: 45px;
+}
+
+.sidebar nav div {
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #e0e7ff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.sidebar nav div:hover {
+  background: rgba(139, 92, 246, 0.25);
+  transform: translateX(4px);
+}
+
+.sidebar nav .active {
+  background: linear-gradient(100deg, #8055f6, #6538dc);
+  color: white;
+  box-shadow: 0 5px 15px rgba(112, 73, 238, 0.35);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+header {
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 30px;
+  font-weight: 750;
+  color: #172044;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  color: #78819b;
+  margin-top: 9px;
+  font-size: 15px;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff, #f4f2ff);
+  padding: 27px;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(44, 43, 100, 0.07);
+  border: 1px solid #e8e4ff;
+  transition: all 0.3s ease;
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #ffffff, #e9fff4);
+  border-color: #c9f3df;
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #ffffff, #fff4e7);
+  border-color: #ffe4bd;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(44, 43, 100, 0.12);
+}
+
+.stat-card h3 {
+  color: #65708e;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  margin-top: 15px;
+  color: #6038d9;
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.stat-card:nth-child(2) h2 {
+  color: #059669;
+}
+
+.stat-card:nth-child(3) h2 {
+  color: #d97706;
+}
+
+/* =========================
+   EMPLOYEE SECTION
+========================= */
+
+.employee-section {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 19px;
+  box-shadow: 0 5px 22px rgba(44, 43, 100, 0.07);
+  border: 1px solid #ebeaf5;
+  overflow-x: auto;
+}
+
+.employee-section h2 {
+  margin-bottom: 22px;
+  color: #19244a;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.empty-message {
+  color: #929bb1;
+  text-align: center;
+  padding: 35px;
+  font-size: 15px;
+}
+
+/* =========================
+   EMPLOYEE TABLE
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 650px;
+  margin-top: 20px;
+}
+
+th {
+  background: #eee9ff;
+  color: #33226f;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0d9fa;
+}
+
+th:first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+th:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #ececf4;
+  color: #334155;
+  font-size: 14px;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f7f5ff;
+}
+
+.action-cell {
+  white-space: nowrap;
+}
+
+/* =========================
+   SEARCH AND FILTER
+========================= */
+
+.search-container {
+  display: flex;
+  gap: 15px;
+  margin: 22px 0 25px;
+  flex-wrap: wrap;
+}
+
+.search-container input,
+.search-container select {
+  padding: 14px 16px;
+  border: 1px solid #dedff0;
+  border-radius: 11px;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+  color: #334155;
+  transition: all 0.25s ease;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 230px;
+}
+
+.search-container select {
+  min-width: 210px;
+  cursor: pointer;
+}
+
+.search-container input:focus,
+.search-container select:focus {
+  border-color: #8055f6;
+  box-shadow: 0 0 0 4px rgba(128, 85, 246, 0.12);
+}
+
+/* =========================
+   ADD EMPLOYEE FORM
+========================= */
+
+.form-description {
+  color: #8992a8;
+  margin: 10px 0 25px;
+}
+
+.employee-form-row {
+  background: #faf9ff;
+  border: 1px solid #e6e1fa;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+  transition: 0.2s;
+}
+
+.employee-form-row:hover {
+  border-color: #c9b9ff;
+}
+
+.employee-form-row h3 {
+  margin-bottom: 18px;
+  color: #34236f;
+  text-align: left;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dedff0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  transition: 0.2s;
+}
+
+.form-grid input:focus {
+  border-color: #8055f6;
+  box-shadow: 0 0 0 4px rgba(128, 85, 246, 0.10);
+}
+
+/* =========================
+   ALL BUTTONS
+========================= */
+
+.add-btn,
+.submit-btn,
+.remove-btn,
+.edit-btn,
+.delete-btn {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 8px 8px 8px 0;
+  transition: all 0.25s ease;
+}
+
+.add-btn {
+  background: #eee9ff;
+  color: #6038d9;
+}
+
+.add-btn:hover {
+  background: #ded4ff;
+  transform: translateY(-2px);
+}
+
+.submit-btn {
+  background: linear-gradient(100deg, #7950ed, #6038d9);
+  color: white;
+  box-shadow: 0 4px 12px rgba(96, 56, 217, 0.2);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(96, 56, 217, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.remove-btn {
+  background: #fff0f0;
+  color: #dc2626;
+}
+
+.remove-btn:hover {
+  background: #ffe0e0;
+}
+
+.edit-btn {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+
+.edit-btn:hover {
+  background: #cfe2ff;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #ffdada;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   UPDATE EMPLOYEE FORM
+========================= */
+
+.edit-form {
+  background: #faf9ff;
+  border: 1px solid #e5defc;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.edit-form h3 {
+  color: #34236f;
+  margin-bottom: 18px;
+}
+
+.edit-form .submit-btn {
+  margin-top: 15px;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 30px 0 5px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 13px 25px;
+  background: linear-gradient(100deg, #7950ed, #6038d9);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(96, 56, 217, 0.25);
+}
+
+.pagination button:disabled {
+  background: #e7e7f0;
+  color: #969bb0;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 650;
+  color: #263254;
+  font-size: 15px;
+}
+
+/* =========================
+   SUCCESS AND ERROR
+========================= */
+
+.error-message {
+  color: #dc2626;
+  background: #fff1f1;
+  padding: 12px 15px;
+  border-radius: 9px;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.success-message {
+  color: #15803d;
+  background: #ecfdf3;
+  padding: 12px 15px;
+  border-radius: 9px;
+  margin: 15px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+  .main-content {
+    padding: 25px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 22px 12px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-section {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .sidebar nav {
+    margin-top: 20px;
+  }
+
+  .sidebar nav div {
+    display: inline-block;
+    padding: 11px;
+    margin: 3px;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .search-container {
+    flex-direction: column;
+  }
+
+  .search-container input,
+  .search-container select {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+
+  .pagination button {
+    padding: 11px 15px;
+  }
+}
